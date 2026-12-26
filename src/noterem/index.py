@@ -58,6 +58,9 @@ def _tokens(text: str) -> list[str]:
 
 
 def _period_start(period: str) -> datetime:
+    m = re.fullmatch(r"(\d{4})-(\d{2})-(\d{2})", period)
+    if m:
+        return datetime(int(m[1]), int(m[2]), int(m[3]), tzinfo=timezone.utc)
     m = re.fullmatch(r"(\d{4})-(\d{2})", period)
     if m:
         return datetime(int(m[1]), int(m[2]), 1, tzinfo=timezone.utc)
