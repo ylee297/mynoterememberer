@@ -66,3 +66,12 @@ def test_ollama_down_midway_resumes(env):
     r = sync.sync(conn, ix, read=lambda: (notes, "t"))
     assert r.new + r.changed == 2 and r.skipped == 1
     assert len(ix.search("a b c", k=10)) == 3
+
+
+def test_empty_read_does_not_wipe_existing_notes(env):
+    conn, ix, _ = env
+    sync.sync(conn, ix, read=lambda: ([mk("1", "alpha"), mk("2", "beta")], "t"))
+    with pytest.raises(RuntimeError):
+        sync.sync(conn, ix, read=lambda: ([], "jxa"))
+    assert len(db.list_notes(conn)) == 2
+    assert len(ix.search("alpha beta", k=5)) == 2

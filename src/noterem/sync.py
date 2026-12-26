@@ -34,6 +34,8 @@ def _indexed_key(note_id: str) -> str:
 def sync(conn, index, read=read_all, tz: str = "Asia/Seoul") -> SyncReport:
     notes, source = read()
     rep = SyncReport(source=source)
+    if not notes and db.list_notes(conn):
+        raise RuntimeError("노트를 하나도 읽지 못했어요(권한 또는 Notes 앱 문제). 기존 데이터를 지우지 않고 중단합니다.")
     live: set[str] = set()
     for n in notes:
         live.add(n.id)
