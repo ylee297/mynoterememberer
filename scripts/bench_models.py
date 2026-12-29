@@ -9,7 +9,7 @@ import tempfile
 from pathlib import Path
 
 from noterem import cli, config, demo, summarize, sync
-from noterem.agent import SYSTEM
+from noterem.agent import build_system
 from noterem.ollama_client import OllamaClient
 
 CASES = [
@@ -29,10 +29,10 @@ def main(models: list[str]) -> None:
     sync.sync(ctx.conn, ctx.index, read=lambda: (notes, "demo"), tz=cfg.tz)
     summarize.summarize_pending(ctx.conn, ctx.index, ctx.client, cfg.tz)
     for m in models:
-        client = OllamaClient(cfg.ollama_host, cfg.embed_model, m)
+        client = OllamaClient(cfg.ollama_host, cfg.embed_model, m, cfg.num_ctx)
         ok_tool = ok_ko = 0
         for q, expected in CASES:
-            r = client.chat([{"role": "system", "content": SYSTEM}, {"role": "user", "content": q}],
+            r = client.chat([{"role": "system", "content": build_system(ctx.toolbox)}, {"role": "user", "content": q}],
                             tools=ctx.toolbox.schemas())
             calls = r.get("tool_calls") or []
             ok_tool += bool(calls) and calls[0]["function"]["name"] in expected

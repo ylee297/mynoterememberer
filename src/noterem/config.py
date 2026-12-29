@@ -24,6 +24,7 @@ class Config:
     chat_model: str = "qwen3:8b"
     tz: str = "UTC"
     ollama_host: str = "http://localhost:11434"
+    num_ctx: int = 16384
 
 
 def config_path() -> Path:
@@ -41,6 +42,7 @@ def load() -> Config:
         "chat_model": "qwen3:8b",
         "tz": _system_tz(),
         "ollama_host": "http://localhost:11434",
+        "num_ctx": 16384,
     }
     vals = {**defaults, **file_vals}
     for key in defaults:
@@ -48,4 +50,5 @@ def load() -> Config:
         if env:
             vals[key] = env
     vals["data_dir"] = Path(vals["data_dir"]).expanduser()
+    vals["num_ctx"] = int(vals["num_ctx"])
     return Config(**{k: vals[k] for k in defaults})

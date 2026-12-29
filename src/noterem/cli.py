@@ -28,7 +28,7 @@ class Ctx:
 def make_context(cfg: config.Config | None = None, data_dir: Path | None = None) -> Ctx:
     cfg = cfg or config.load()
     d = Path(data_dir or cfg.data_dir)
-    client = OllamaClient(cfg.ollama_host, cfg.embed_model, cfg.chat_model)
+    client = OllamaClient(cfg.ollama_host, cfg.embed_model, cfg.chat_model, cfg.num_ctx)
     conn = db.connect(d / "noterem.db")
     index = VectorIndex(d / "vectors", client)
     return Ctx(cfg, conn, index, client, Toolbox(conn, index, cfg.tz))

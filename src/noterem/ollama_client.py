@@ -12,10 +12,11 @@ DOWN_MSG = "Ollama에 연결할 수 없어요. `ollama serve`로 실행하거나
 
 
 class OllamaClient:
-    def __init__(self, host: str, embed_model: str, chat_model: str):
+    def __init__(self, host: str, embed_model: str, chat_model: str, num_ctx: int = 16384):
         self._c = ollama.Client(host=host)
         self.embed_model = embed_model
         self.chat_model = chat_model
+        self.num_ctx = num_ctx
 
     def embed(self, texts: list[str]) -> list[list[float]]:
         try:
@@ -29,7 +30,8 @@ class OllamaClient:
 
     def chat(self, messages: list[dict], tools: list[dict] | None = None) -> dict:
         try:
-            r = self._c.chat(model=self.chat_model, messages=messages, tools=tools)
+            r = self._c.chat(model=self.chat_model, messages=messages, tools=tools,
+                              options={"num_ctx": self.num_ctx})
         except (ConnectionError, OSError) as e:
             raise OllamaDown(DOWN_MSG) from e
         except Exception as e:

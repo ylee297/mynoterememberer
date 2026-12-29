@@ -48,3 +48,47 @@ def test_max_steps_falls_back(tb, fake_ollama):
     fake_ollama.queue({"role": "assistant", "content": "최종"})
     a = agent.answer("질문", tb, fake_ollama, max_steps=3)
     assert a.used_fallback and a.text == "최종"
+
+
+def test_system_prompt_contains_current_date_and_relative_periods(tb, fake_ollama):
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    now = datetime(2026, 1, 15, 10, 42, tzinfo=ZoneInfo("Asia/Seoul"))
+    fake_ollama.queue({"role": "assistant", "content": "ok"})
+    agent.answer("작년에 뭐 했지?", tb, fake_ollama, now=now)
+    sys_msg = fake_ollama.chat_calls[0]["messages"][0]["content"]
+    assert "2026-01-15 10:42" in sys_msg and "Asia/Seoul" in sys_msg
+    assert "last year = 2025" in sys_msg and "last month = 2025-12" in sys_msg
+    assert "last quarter = 2025-Q4" in sys_msg and "this quarter = 2026-Q1" in sys_msg
+
+
+def test_tool_schemas_are_english_and_results_are_short(tb):
+    descs = " ".join(t["function"]["description"] for t in tb.schemas())
+    assert "Hybrid" in descs and not any("가" <= ch <= "힣" for ch in descs)
+    long = "가" * 5000
+    tb.index.upsert_summary("x:1", long, "month", "2024-04", ["n1"])
+    assert all(len(h["text"]) <= 600 for h in tb.semantic_search("가", k=10))
+
+
+def test_refusal_without_search_is_nudged_then_answers_from_tools(tb, fake_ollama):
+    fake_ollama.queue({"role": "assistant", "content": "I don't have access to personal information."},
+                      call("get_note", note_id="n1"),
+                      {"role": "assistant", "content": "It is in note 제목n1."})
+    a = agent.answer("What is my SIN number?", tb, fake_ollama)
+    assert a.text == "It is in note 제목n1." and not a.used_fallback
+    assert any("not searched" in (m.get("content") or "") for m in fake_ollama.chat_calls[-1]["messages"])
+
+
+def test_repeated_refusal_without_search_falls_back_to_retrieval(tb, fake_ollama):
+    refuse = {"role": "assistant", "content": "I can't help with that."}
+    fake_ollama.queue(refuse, refuse, {"role": "assistant", "content": "from retrieval"})
+    a = agent.answer("What is my SIN number?", tb, fake_ollama)
+    assert a.used_fallback and a.text == "from retrieval"
+    assert "Note excerpts" in fake_ollama.chat_calls[-1]["messages"][-1]["content"]
+
+
+def test_system_prompt_says_notes_are_the_users_own(tb, fake_ollama):
+    fake_ollama.queue({"role": "assistant", "content": "x"})
+    agent.answer("q", tb, fake_ollama)
+    sys_msg = fake_ollama.chat_calls[0]["messages"][0]["content"]
+    assert "Never refuse" in sys_msg and "SIN" in sys_msg

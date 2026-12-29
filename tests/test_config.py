@@ -18,3 +18,11 @@ def test_default_data_dir_outside_repo(monkeypatch, tmp_path):
     monkeypatch.delenv("NOTEREM_DATA_DIR", raising=False)
     repo = Path(__file__).resolve().parents[1]
     assert repo not in config.load().data_dir.resolve().parents
+
+
+def test_num_ctx_default_and_env(monkeypatch, tmp_path):
+    monkeypatch.setenv("NOTEREM_CONFIG", str(tmp_path / "none.toml"))
+    monkeypatch.delenv("NOTEREM_NUM_CTX", raising=False)
+    assert config.load().num_ctx == 16384
+    monkeypatch.setenv("NOTEREM_NUM_CTX", "32768")
+    assert config.load().num_ctx == 32768

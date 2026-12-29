@@ -7,7 +7,8 @@ from zoneinfo import ZoneInfo
 
 from noterem import db
 
-MAX_BODY = 8000
+MAX_BODY = 4000
+MAX_SNIPPET = 600
 
 
 class Toolbox:
@@ -34,14 +35,14 @@ class Toolbox:
         return {"id": n.id, "title": n.title, "created": n.created.astimezone(ZoneInfo(self.tz)).date().isoformat()} if n else None
 
     # ---- tools
-    def semantic_search(self, query: str, k: int = 8, start: str | None = None, end: str | None = None,
+    def semantic_search(self, query: str, k: int = 6, start: str | None = None, end: str | None = None,
                         kind: str | None = None) -> list[dict]:
-        hits = self.index.search(query, k=min(int(k), 20), kind=kind, start=self._date(start), end=self._date(end))
+        hits = self.index.search(query, k=min(int(k), 10), kind=kind, start=self._date(start), end=self._date(end))
         out = []
         for h in hits:
             self._see(h.note_ids)
             out.append({"kind": h.kind, "level": h.level, "period": h.period, "note_ids": h.note_ids[:20],
-                        "text": h.text[:1500]})
+                        "text": h.text[:MAX_SNIPPET]})
         return out
 
     def filter_notes(self, start: str | None = None, end: str | None = None, folder: str | None = None,
@@ -75,14 +76,17 @@ class Toolbox:
         s, i = {"type": "string"}, {"type": "integer"}
         date = {"type": "string", "description": "YYYY-MM-DD"}
         return [
-            fn("semantic_search", "의미+키워드 검색. kind='summary'면 요약만, 'chunk'면 원문 조각만.",
+            fn("semantic_search", "Hybrid (meaning + keyword) search over the user's notes. "
+               "kind='summary' searches period summaries only, kind='chunk' searches original note text only. "
+               "Use start/end to limit the time range.",
                {"query": s, "k": i, "start": date, "end": date, "kind": {"type": "string", "enum": ["summary", "chunk"]}},
                ["query"]),
-            fn("filter_notes", "기간/폴더로 노트 목록(제목·날짜)을 조회.",
+            fn("filter_notes", "List notes (id, title, date, folder) in a date range and/or folder. No text.",
                {"start": date, "end": date, "folder": s, "limit": i}),
-            fn("get_summary", "기간 요약 조회. level: note|month|quarter|year|topic, period 예: 2024-03, 2024-Q1, 2024.",
+            fn("get_summary", "Get the stored summary of a period. level is one of note|month|quarter|year|topic; "
+               "period looks like 2024-03, 2024-Q1 or 2024.",
                {"level": s, "period": s}, ["level", "period"]),
-            fn("get_note", "노트 원문 전체를 id로 조회.", {"note_id": s}, ["note_id"]),
+            fn("get_note", "Get the full original text of one note by id.", {"note_id": s}, ["note_id"]),
         ]
 
     NAMES = ("semantic_search", "filter_notes", "get_summary", "get_note")
