@@ -34,7 +34,7 @@ re-run at any time; finished work is kept. Tip: `caffeinate -i uv run noterem sy
 
 ## 빠른 시작 / Quick start
 ```bash
-git clone <this-repo> && cd noterem
+git clone https://github.com/ylee297/mynoterememberer && cd mynoterememberer
 uv tool install . --python 3.13      # 또는: pipx install .  (자세한 설명은 아래 "실행 방법")
 ollama serve &                        # Ollama 앱을 켜도 됩니다
 noterem doctor                        # 환경 점검 + 해결 방법 안내
@@ -58,7 +58,7 @@ brew install uv            # or: curl -LsSf https://astral.sh/uv/install.sh | sh
 brew install ollama        # or download the Ollama app from https://ollama.com
 
 # 2) Get the code and install dependencies
-git clone <this-repo> && cd noterem
+git clone https://github.com/ylee297/mynoterememberer && cd mynoterememberer
 uv sync --python 3.13      # creates .venv; installs Python 3.13 if you don't have 3.11+
 
 # 3) Start Ollama (leave it running in its own terminal tab, or just open the Ollama app)
