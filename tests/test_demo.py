@@ -1,4 +1,6 @@
-from noterem import cli, config, demo, summarize, sync
+from noterem import cli, config, summarize
+from noterem.ops import demo
+from noterem.ingest import sync
 
 
 def test_demo_notes_cover_years_and_languages():

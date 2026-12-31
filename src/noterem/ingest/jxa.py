@@ -8,7 +8,7 @@ import subprocess
 from datetime import datetime
 from typing import Callable, Iterator
 
-from noterem.db import Note, hash_note
+from noterem.store.db import Note, hash_note
 
 SCRIPT = """
 const app = Application('Notes');

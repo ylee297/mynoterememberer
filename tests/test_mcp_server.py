@@ -2,10 +2,10 @@ import asyncio
 import json
 from datetime import datetime, timezone
 
-from noterem import db
-from noterem.index import VectorIndex
-from noterem.mcp_server import build_server
-from noterem.tools import Toolbox
+from noterem.store import db
+from noterem.store.index import VectorIndex
+from noterem.interfaces.mcp_server import build_server
+from noterem.agent.tools import Toolbox
 
 
 def test_four_tools_and_get_summary(tmp_path, fake_ollama):

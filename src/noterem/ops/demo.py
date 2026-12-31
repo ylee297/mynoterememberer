@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 
-from noterem import db
+from noterem.store import db
 
 THEMES = [
     ("운동", "오늘 {n}번째로 러닝을 했다. 숨이 차지만 기분이 좋다. 꾸준히 하는 게 목표다."),

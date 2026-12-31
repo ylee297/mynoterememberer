@@ -3,9 +3,9 @@ from datetime import datetime, timezone
 
 import pytest
 
-from noterem import db
-from noterem.index import VectorIndex
-from noterem.tools import Toolbox
+from noterem.store import db
+from noterem.store.index import VectorIndex
+from noterem.agent.tools import Toolbox
 
 
 @pytest.fixture

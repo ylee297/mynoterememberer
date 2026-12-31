@@ -1,6 +1,6 @@
 import pytest
 
-from noterem.ollama_client import OllamaClient, OllamaDown
+from noterem.store.ollama_client import OllamaClient, OllamaDown
 
 
 def test_connection_refused_raises_ollama_down():

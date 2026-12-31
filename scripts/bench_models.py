@@ -8,9 +8,11 @@ import sys
 import tempfile
 from pathlib import Path
 
-from noterem import cli, config, demo, summarize, sync
-from noterem.agent import build_system
-from noterem.ollama_client import OllamaClient
+from noterem import cli, config, summarize
+from noterem.ops import demo
+from noterem.ingest import sync
+from noterem.agent.agent import build_system
+from noterem.store.ollama_client import OllamaClient
 
 CASES = [
     ("2022년에 내가 가장 자주 고민한 주제는?", {"get_summary", "semantic_search"}),

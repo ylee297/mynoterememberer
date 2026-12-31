@@ -1,8 +1,10 @@
 import json
 from datetime import datetime, timezone
 
-from noterem import db, summarize, sync
-from noterem.index import VectorIndex
+from noterem import summarize
+from noterem.store import db
+from noterem.ingest import sync
+from noterem.store.index import VectorIndex
 
 
 def mk(id, body, y, m, d=5):

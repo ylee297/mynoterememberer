@@ -1,8 +1,9 @@
 import pytest
 
-from noterem import agent, db
-from noterem.index import VectorIndex
-from noterem.tools import Toolbox
+from noterem.agent import agent
+from noterem.store import db
+from noterem.store.index import VectorIndex
+from noterem.agent.tools import Toolbox
 from datetime import datetime, timezone
 
 

@@ -9,7 +9,7 @@ from zoneinfo import ZoneInfo
 
 import numpy as np
 
-from noterem import db
+from noterem.store import db
 
 log = logging.getLogger(__name__)
 

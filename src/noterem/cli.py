@@ -9,11 +9,14 @@ import tempfile
 from dataclasses import dataclass
 from pathlib import Path
 
-from noterem import config, db, doctor, schedule, summarize, sync
-from noterem.agent import answer
-from noterem.index import VectorIndex
-from noterem.ollama_client import OllamaClient, OllamaDown
-from noterem.tools import Toolbox
+from noterem import config, summarize
+from noterem.store import db
+from noterem.ops import doctor, schedule
+from noterem.ingest import sync
+from noterem.agent.agent import answer
+from noterem.store.index import VectorIndex
+from noterem.store.ollama_client import OllamaClient, OllamaDown
+from noterem.agent.tools import Toolbox
 
 
 @dataclass
@@ -98,7 +101,7 @@ def cmd_init(cfg: config.Config, env=None, input_fn=input, run=subprocess.run) -
 
 
 def cmd_demo(cfg: config.Config) -> int:
-    from noterem import demo
+    from noterem.ops import demo
     tmp = Path(tempfile.mkdtemp(prefix="noterem-demo-"))
     try:
         ctx = make_context(cfg, data_dir=tmp)
@@ -154,7 +157,7 @@ def main(argv: list[str] | None = None, input_fn=input) -> int:
             print(f"주제 요약 {n}개 생성")
             return 0
         if args.cmd == "mcp":
-            from noterem.mcp_server import build_server
+            from noterem.interfaces.mcp_server import build_server
             build_server(ctx.toolbox).run()
             return 0
     except OllamaDown as e:

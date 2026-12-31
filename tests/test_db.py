@@ -1,6 +1,6 @@
 from datetime import datetime, timezone
 
-from noterem import db
+from noterem.store import db
 
 
 def mk(id="1", body="hello", folder="Notes", created=None):

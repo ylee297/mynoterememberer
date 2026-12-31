@@ -11,7 +11,7 @@ import lancedb
 import numpy as np
 from rank_bm25 import BM25Okapi
 
-from noterem.db import Note
+from noterem.store.db import Note
 
 TABLE = "items"
 RRF_K = 60

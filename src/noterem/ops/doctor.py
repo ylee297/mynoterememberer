@@ -7,7 +7,7 @@ import sys
 from dataclasses import dataclass
 from typing import Callable
 
-from noterem.extract.notestore import DEFAULT_DB
+from noterem.ingest.notestore import DEFAULT_DB
 
 
 @dataclass

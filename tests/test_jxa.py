@@ -1,7 +1,7 @@
 import json
 import subprocess
 
-from noterem.extract.jxa import read_notes_jxa
+from noterem.ingest.jxa import read_notes_jxa
 
 
 def test_jxa_parses_json_and_strips_html():

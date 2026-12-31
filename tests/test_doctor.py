@@ -1,4 +1,5 @@
-from noterem import cli, config, doctor
+from noterem import cli, config
+from noterem.ops import doctor
 
 
 def env(**kw):

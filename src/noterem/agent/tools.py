@@ -5,7 +5,7 @@ import json
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
-from noterem import db
+from noterem.store import db
 
 MAX_BODY = 4000
 MAX_SNIPPET = 600

@@ -155,22 +155,26 @@ noterem/
 ├── .github/workflows/ci.yml      runs the tests on macOS
 ├── scripts/bench_models.py       compare local chat models on tool selection
 ├── src/noterem/
-│   ├── cli.py                    the `noterem` commands (sync, chat, search, doctor, ...)
+│   ├── cli.py, __main__.py       the `noterem` commands (sync, chat, search, doctor, ...)
 │   ├── config.py                 settings: env vars > ~/.config/noterem/config.toml > defaults
-│   ├── extract/
-│   │   ├── notestore.py          reads Apple Notes' NoteStore.sqlite (fast, needs Full Disk Access)
-│   │   └── jxa.py                fallback: reads through Notes.app with AppleScript (slow)
-│   ├── db.py                     app SQLite: notes, summaries, sync state
-│   ├── sync.py                   incremental pipeline: read → store → index, mark stale summaries
-│   ├── index.py                  chunking, LanceDB vector store, hybrid search (vector + BM25)
 │   ├── summarize.py              hierarchical summaries: note → month → quarter → year (+ topics)
-│   ├── tools.py                  the 4 agent tools: semantic_search, filter_notes, get_summary, get_note
-│   ├── agent.py                  tool-calling loop, current-date prompt, fixed-pipeline fallback
-│   ├── ollama_client.py          talks to the local Ollama server
-│   ├── doctor.py                 environment checks with copy-paste fixes
-│   ├── schedule.py               launchd job for automatic sync
-│   ├── mcp_server.py             MCP server exposing the same 4 tools
-│   └── demo.py                   30 synthetic notes for `noterem demo`
+│   ├── ingest/                   getting notes in
+│   │   ├── notestore.py          reads Apple Notes' NoteStore.sqlite (fast, needs Full Disk Access)
+│   │   ├── jxa.py                fallback: reads through Notes.app with AppleScript (slow)
+│   │   └── sync.py               incremental pipeline: read → store → index, mark stale summaries
+│   ├── store/                    storing and searching
+│   │   ├── db.py                 app SQLite: notes, summaries, sync state
+│   │   ├── index.py              chunking, LanceDB vector store, hybrid search (vector + BM25)
+│   │   └── ollama_client.py      talks to the local Ollama server
+│   ├── agent/                    answering questions
+│   │   ├── tools.py              the 4 agent tools: semantic_search, filter_notes, get_summary, get_note
+│   │   └── agent.py              tool-calling loop, current-date prompt, fixed-pipeline fallback
+│   ├── interfaces/
+│   │   └── mcp_server.py         MCP server exposing the same 4 tools
+│   └── ops/                      setup and operations
+│       ├── doctor.py             environment checks with copy-paste fixes
+│       ├── schedule.py           launchd job for automatic sync
+│       └── demo.py               30 synthetic notes for `noterem demo`
 └── tests/                        pytest suite; runs without Ollama (uses a fake client)
 ```
 

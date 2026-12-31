@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from mcp.server.fastmcp import FastMCP
 
-from noterem.tools import Toolbox
+from noterem.agent.tools import Toolbox
 
 
 def build_server(tb: Toolbox) -> FastMCP:

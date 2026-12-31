@@ -2,10 +2,12 @@ from datetime import datetime, timezone
 
 import pytest
 
-from noterem import cli, config, db, summarize, sync
-from noterem.index import VectorIndex
-from noterem.ollama_client import OllamaDown
-from noterem.tools import Toolbox
+from noterem import cli, config, summarize
+from noterem.store import db
+from noterem.ingest import sync
+from noterem.store.index import VectorIndex
+from noterem.store.ollama_client import OllamaDown
+from noterem.agent.tools import Toolbox
 
 
 @pytest.fixture

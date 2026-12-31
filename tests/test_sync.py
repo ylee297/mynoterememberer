@@ -2,9 +2,10 @@ from datetime import datetime, timezone
 
 import pytest
 
-from noterem import db, sync
-from noterem.index import VectorIndex
-from noterem.ollama_client import OllamaDown
+from noterem.store import db
+from noterem.ingest import sync
+from noterem.store.index import VectorIndex
+from noterem.store.ollama_client import OllamaDown
 
 
 def mk(id, body, month=3):

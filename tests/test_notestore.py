@@ -5,7 +5,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent / "fixtures"))
 import make_fake_notestore as fx  # noqa: E402
 
-from noterem.extract.notestore import parse_note_text, read_notes  # noqa: E402
+from noterem.ingest.notestore import parse_note_text, read_notes  # noqa: E402
 
 CORE_EPOCH = 978307200
 

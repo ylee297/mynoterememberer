@@ -4,8 +4,9 @@ from __future__ import annotations
 import logging
 from dataclasses import dataclass
 
-from noterem import db, summarize
-from noterem.extract import jxa, notestore
+from noterem import summarize
+from noterem.store import db
+from noterem.ingest import jxa, notestore
 
 log = logging.getLogger(__name__)
 

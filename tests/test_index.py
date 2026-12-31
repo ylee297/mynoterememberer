@@ -1,8 +1,8 @@
 import re
 from datetime import datetime, timezone
 
-from noterem import db
-from noterem.index import VectorIndex, chunk_note
+from noterem.store import db
+from noterem.store.index import VectorIndex, chunk_note
 
 
 def mk(id, body, created=None, folder="Notes", title=None):

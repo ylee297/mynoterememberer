@@ -10,7 +10,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Iterator
 
-from noterem.db import Note, hash_note
+from noterem.store.db import Note, hash_note
 
 log = logging.getLogger(__name__)
 

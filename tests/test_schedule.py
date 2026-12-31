@@ -4,7 +4,7 @@ import subprocess
 
 import pytest
 
-from noterem import schedule
+from noterem.ops import schedule
 
 
 def test_render_has_no_hardcoded_home_and_logs_under_dir(tmp_path):
